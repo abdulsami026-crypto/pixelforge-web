@@ -3,7 +3,7 @@
   'use strict';
   if(location.protocol!=='https:' || location.hostname!=='pixelforgestudio.space') return;
   const ID='G-DPWJJVHP1S', KEY='pixelforge-ga-consent-v1', DISABLE='ga-disable-'+ID;
-  const paths = new Set(["/","/blog/","/privacy/","/blog/compress-photo-for-online-application","/blog/pdf-compression-preserve-text","/blog/reduce-video-file-size-browser","/blog/airbnb-welcome-book-template","/blog/free-resume-builder-templates","/blog/sale-poster-maker-free"]);
+  const paths = new Set(["/blog/fix-file-upload-errors","/blog/combine-pdfs-for-application","/","/blog/","/privacy/","/blog/compress-photo-for-online-application","/blog/pdf-compression-preserve-text","/blog/reduce-video-file-size-browser","/blog/airbnb-welcome-book-template","/blog/free-resume-builder-templates","/blog/sale-poster-maker-free"]);
   const url = location.origin + location.pathname.replace(/index\.html$/,'').replace(/\.html$/,'');
   if (!paths.has(new URL(url).pathname)) return;
   const read=()=>{try{return localStorage.getItem(KEY)}catch{return null}};
