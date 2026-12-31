@@ -92,9 +92,67 @@ button,.button,a.button{-webkit-tap-highlight-color:transparent}
 }
 @media (max-width:360px){.slide-copy{flex:1 0 100%}.slide-controls{margin:0 auto}.actions{flex-direction:column}.hero h1{font-size:40px}}
 @media (min-width:601px) and (max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Layout corrections: predictable grids, accessible touch targets and no side overflow. */
+html,body{max-width:100%;overflow-x:clip}
+.wrap,main section,.hero-grid,.feature-grid,.daily-layout,.cards,.bar{min-width:0}
+.hero-grid,.feature-grid,.daily-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+.hero-photo,.carousel-art,.book,.bookinfo,.sample,.slide-footer,.slide-copy,.slide-controls,.daily-card{min-width:0;max-width:100%}
+.hero-photo{align-self:center}.slide-footer{min-height:104px}
+nav .brand{min-width:0}.brand span{min-width:0}
+.navlinks{min-width:0;gap:21px}
+.navlinks a{white-space:nowrap}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bar{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bar>div{display:flex;align-items:center;gap:12px!important;min-width:0}
+.bar>div>div:not(.symbol){display:block;min-width:0;flex:1}
+.bar b,.bar span{display:block;overflow-wrap:normal;word-break:normal}
+.filters,.daily-actions{min-width:0;gap:8px;flex-wrap:wrap}
+.filter,.chip{max-width:100%}
+.puzzle{grid-template-columns:repeat(8,minmax(0,1fr))}
+.puzzle span{min-width:0;overflow:hidden}
+.sample,.bookinfo,.dialog-content{overflow-wrap:break-word}
+.dialog{width:min(95%,620px);max-width:calc(100% - 16px);overflow:auto}
+.daily-section{background:#fffefa;border-top:1px solid var(--line)}
+.daily-layout{display:grid;align-items:start;gap:50px}
+.daily-intro{padding-top:20px}.daily-intro p{max-width:440px}
+.daily-meta{font-size:14px;color:#786750;font-weight:650}
+.daily-card{border:1px solid #e6dfd3;background:#fffefa;border-radius:15px;padding:26px;box-shadow:0 10px 32px #3d342714}
+.daily-top{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.daily-type{display:inline-block;color:#985941;font-weight:750;font-size:13px}
+.daily-date{font-size:12px;color:#6c7069;margin-top:2px}
+.daily-icon-button,.daily-actions button{min-height:44px;border:1px solid #ded9cc;border-radius:8px;padding:8px 12px;background:#faf8f2;color:#384139;font-weight:650;font-size:13px}
+.daily-prompt{font-size:clamp(23px,3vw,33px);line-height:1.2;margin-bottom:9px;color:#30302c;overflow-wrap:break-word}
+.daily-hint{font-size:15px;color:#676b62;margin-bottom:20px}
+.challenge-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.challenge-option,.challenge-cell,.challenge-tile{min-width:0;min-height:48px;border:1px solid #ded9cc;border-radius:8px;background:#faf8f2;color:#343d34;font-weight:650;cursor:pointer;padding:11px 13px;text-align:left;overflow-wrap:anywhere}
+.challenge-option:hover,.challenge-cell:hover,.challenge-tile:hover{background:#f0ece3}.challenge-option:disabled,.challenge-cell:disabled,.challenge-tile:disabled{cursor:default}
+.challenge-option.right,.challenge-cell.right,.challenge-tile.right{background:#e4eddf;border-color:#88a17f;color:#29442d}
+.challenge-option.wrong{background:#fae5dd;border-color:#b77763;color:#7e3f31}
+.challenge-cell.selected,.challenge-tile.selected{border-color:#a5694d;background:#f3e4d6}
+.challenge-form{display:flex;gap:9px;align-items:stretch;flex-wrap:wrap}
+.challenge-form input{min-width:0;flex:1 1 160px;padding:12px;border:1px solid #dcd7ca;border-radius:7px;background:#fff;color:#30302c;max-width:100%}
+.challenge-form .button{flex:0 1 auto}
+.challenge-hunt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;max-width:420px;margin:auto}
+.challenge-cell{text-align:center;padding:0;min-height:38px;aspect-ratio:1;font-size:clamp(13px,2.5vw,20px);display:grid;place-items:center}
+.challenge-memory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;max-width:420px;margin:auto}
+.challenge-tile{aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:0;font-size:clamp(21px,3.2vw,32px)}
+.daily-feedback{min-height:24px;margin:14px 0 7px;color:#5c6157;font-size:14px}
+.daily-feedback[data-kind="correct"]{color:#326035;font-weight:650}
+.daily-feedback[data-kind="retry"]{color:#9e533f}
+.daily-bottom{padding-top:13px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.daily-status{font-size:13px;color:#646b61;margin:0}
+.daily-actions{display:flex;gap:6px;margin-left:auto}
+.daily-actions button[hidden]{display:none}
+@media(max-width:1000px){.navlinks{gap:12px}.navlinks a{font-size:13px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.daily-layout{gap:30px}}
+@media(max-width:780px){.hero-grid,.feature-grid,.daily-layout{grid-template-columns:minmax(0,1fr);gap:24px}.hero-photo{width:100%;max-width:none}.hero-grid{padding-top:32px;padding-bottom:32px}.hero h1{font-size:clamp(38px,8.5vw,65px)}.daily-intro{padding:0}.sample{width:100%;max-width:480px;margin:auto}.navlinks a:last-child{display:block}.slide-footer{min-height:104px}.bar{gap:12px}}
+@media(max-width:600px){.wrap{padding-left:16px;padding-right:16px}.navlinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 12px;text-align:center}.navlinks a{white-space:normal;line-height:1.25;min-height:42px;display:grid!important;align-content:center;padding:6px}.cards{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr)}.hero-grid h1{font-size:clamp(38px,9.3vw,54px)}.hero .intro{font-size:16px}.slide-footer{min-height:116px}.slide-copy{flex:1 0 100%}.slide-controls{margin-left:0}.daily-card{padding:18px}.daily-top{gap:8px}.daily-status{width:100%}.daily-actions{margin-left:0;justify-content:flex-start}.daily-actions button{font-size:13px}.challenge-hunt{gap:4px}.challenge-cell{min-height:32px}.challenge-memory{gap:6px}}
+@media(max-width:360px){.wrap{padding-left:12px;padding-right:12px}.brand{flex-shrink:1;font-size:18px}.navlinks{gap:3px}.daily-card{padding:14px}.challenge-options{grid-template-columns:minmax(0,1fr)}.challenge-form .button{flex-basis:100%}.carousel-art{height:268px}.slide-footer{padding:11px}.slide-arrow{width:42px;height:42px}.daily-prompt{font-size:22px}}
+@media print{#daily-challenge{display:none!important}}
 </style></head>
-<body><div class="notice">Development preview · Store checkout will be connected to Gumroad</div><header><nav class="wrap"><a class="brand" href="#home"><img src="assets/78801c598204.webp" alt="SB logo"><span>Sami Bright Books<small>Independent publishing</small></span></a><div class="navlinks"><a href="#books">Books</a><a href="#free-sample">Free sample</a><a href="#about">About</a></div></nav></header>
-<main id="home"><section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Learn · Play · Relax · Imagine</div><h1>A little brighter,<br><em>every page.</em></h1><p class="intro">Thoughtfully designed puzzle books, playful activities and learning resources for curious minds of all ages.</p><div class="actions"><a class="button" href="#books">Explore our books</a><a class="button secondary" href="#free-sample">Try a free puzzle</a></div><p class="mini">Created by Sami Bright Books, for your everyday moments.</p></div><div class="hero-photo" id="featured-carousel" role="region" aria-roledescription="carousel" aria-label="Featured book preview">
+<body><div class="notice">Development preview · Store checkout will be connected to Gumroad</div><header><nav class="wrap"><a class="brand" href="#home"><img src="assets/78801c598204.webp" alt="SB logo"><span>Sami Bright Books<small>Independent publishing</small></span></a><div class="navlinks"><a href="#books">Books</a><a href="#daily-challenge">Daily challenge</a><a href="#free-sample">Free sample</a><a href="#about">About</a></div></nav></header>
+<main id="home"><section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Learn · Play · Relax · Imagine</div><h1>A little brighter,<br><em>every page.</em></h1><p class="intro">Thoughtfully designed puzzle books, playful activities and learning resources for curious minds of all ages.</p><div class="actions"><a class="button" href="#books">Explore our books</a><a class="button secondary" href="#daily-challenge">Play today’s challenge</a></div><p class="mini">Created by Sami Bright Books, for your everyday moments.</p></div><div class="hero-photo" id="featured-carousel" role="region" aria-roledescription="carousel" aria-label="Featured book preview">
   <div class="carousel-art slide-bg-0" id="featured-art">
     <div class="book-stand" aria-hidden="true"></div>
     <div class="hero-book wordcover" id="featured-cover"><img src="assets/e01c1f91ff72.webp" alt="Large Print Word Search for Seniors"></div>
@@ -115,6 +173,13 @@ button,.button,a.button{-webkit-tap-highlight-color:transparent}
 <article class="book" data-category="puzzles" data-title="large print word search for seniors 100 easy puzzles"><div class="coverframe bg1"><div class="status">Featured title</div><div class="bookcover wordcover"><img src="assets/e01c1f91ff72.webp" alt="Large Print Word Search for Seniors book cover"></div></div><div class="bookinfo"><div class="category">Puzzles · Seniors</div><h3>Large Print Word Search for Seniors</h3><p>100 easy puzzles, relaxing themes, big clear print and full solutions.</p><button class="button" data-book="0">Explore book</button></div></article>
 <article class="book" data-category="kids" data-title="super fun activity book for kids ages 4 8"><div class="coverframe bg3"><div class="status">Cover preview</div><div class="bookcover kidcover"><img src="assets/c1e93defcd63.webp" alt="Super Fun Activity Book for Kids cover concept"></div></div><div class="bookinfo"><div class="category">Activities · Ages 4–8</div><h3>Super Fun Activity Book for Kids</h3><p>Coloring, mazes, puzzles and creative play. A design from our collection.</p><button class="button secondary" data-book="1">View preview</button></div></article>
 <article class="book" data-category="learning" data-title="english for adult beginners workbook esl"><div class="coverframe bg2"><div class="status">Cover preview</div><div class="bookcover englishcover"><img src="assets/6b8ea0153e3f.webp" alt="English for Adult Beginners workbook cover concept"></div></div><div class="bookinfo"><div class="category">Learning · Adults</div><h3>English for Adult Beginners</h3><p>A workbook concept for practical everyday English and confident learning.</p><button class="button secondary" data-book="2">View preview</button></div></article></div><div class="empty" id="empty" role="status">No books match your search. Try another word or category.</div></section>
+<section id="daily-challenge" class="section daily-section"><div class="wrap daily-layout">
+<div class="daily-intro"><div class="eyebrow">A new activity each day</div><h2>A little brain break.</h2><p class="muted">Enjoy a new interactive quiz, word game, riddle, number puzzle or memory match every day. Come back tomorrow for a different challenge.</p><p class="daily-meta">50 activities • Free to play • No account needed</p></div>
+<div class="daily-card"><div class="daily-top"><div><span class="daily-type" id="challenge-type">Daily challenge</span><div class="daily-date" id="challenge-date"></div></div><button class="daily-icon-button" id="challenge-reset" type="button" aria-label="Restart current challenge">Restart</button></div>
+<h3 id="challenge-prompt" class="daily-prompt">Loading today’s activity…</h3><p id="challenge-hint" class="daily-hint"></p>
+<div id="challenge-board"></div><p id="challenge-feedback" class="daily-feedback" role="status" aria-live="polite"></p>
+<div class="daily-bottom"><p id="challenge-status" class="daily-status"></p><div class="daily-actions"><button id="challenge-today" type="button" hidden>Today’s challenge</button><button id="challenge-practice" type="button">Practice another</button></div></div>
+<noscript>Enable JavaScript to play the daily challenge.</noscript></div></div></section>
 <section class="section feature" id="free-sample"><div class="wrap feature-grid"><div><div class="eyebrow">A gift from us</div><h2>Take a little time<br>for yourself.</h2><p class="muted">Try this original mini garden word search. Find six words hidden from left to right or top to bottom. Print it for a peaceful moment away from your screen.</p><a href="#sample-card" class="button secondary">Play or print the sample</a></div><div class="sample" id="sample-card"><small>SAMI BRIGHT BOOKS • FREE MINI PUZZLE</small><h3 style="margin-top:8px">In the garden</h3><div class="puzzle" id="puzzle" aria-label="Eight by eight word search grid"></div><div class="words">ROSE · SUN · SEED · LEAF · BEE · MINT</div><div class="sample-controls"><button id="solutions">Show solutions</button><button id="print">Print puzzle</button></div></div></div></section>
 <section class="section wrap" id="about"><div class="about"><img src="assets/78801c598204.webp" alt="Sami Bright Books"><h2>Books made with care.</h2><p>We are Sami Bright Books, an independent book design and publishing brand. Our aim is to make reading, learning and everyday activities a little more enjoyable, one page at a time.</p><p class="mini">Our own online bookstore is in preparation.</p></div></section></main>
 <footer><div class="wrap foot"><div><b>Sami Bright Books</b><br><small>Learn. Play. Relax. Imagine.</small></div><small>© 2026 Sami Bright Books</small><small>Part of <a href="https://pixelforgestudio.space/">PixelForge Studio</a></small></div></footer>
@@ -163,4 +228,4 @@ const rows=["ROSEAQBM","KLPUDQEI","SEEDJZEN","GHAQRXLT","SUNMPTWC","LEAFXGHY","Q
  document.addEventListener("visibilitychange",schedule);
  schedule();
 })();
-</script></body></html>
+</script><script src="daily.js" defer></script></body></html>
